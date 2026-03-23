@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cyberbullying Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="index-flex">
+
+    <!-- Manual Detection Card -->
+    <div class="card">
+        <h2>Manual Comment Detection</h2>
+        <form method="POST">
+            <textarea name="text" placeholder="Enter your comment"></textarea>
+            <button type="submit">Detect</button>
+        </form>
+
+        {% if result %}
+        <div class="result">{{ result }}</div>
+        {% endif %}
+    </div>
+
+    <!-- YouTube Analysis Card -->
+    <div class="card">
+        <h2>YouTube Comment Analysis</h2>
+        <form action="{{ url_for('analyze_url') }}" method="POST">
+            <input type="text" name="url" placeholder="Enter YouTube URL">
+            <button type="submit">Analyze</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

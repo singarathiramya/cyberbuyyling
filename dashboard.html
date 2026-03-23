@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        function filterComments(type){
+            let comments = document.querySelectorAll(".comment-box");
+            comments.forEach(c => {
+                if(type === 'all'){
+                    c.style.display = 'block';
+                } else if(c.dataset.status !== type){
+                    c.style.display = 'none';
+                } else {
+                    c.style.display = 'block';
+                }
+            });
+
+            // Update button active state
+            document.querySelectorAll(".filter-bar button").forEach(b => b.classList.remove("active"));
+            document.querySelector("#filter-" + type).classList.add("active");
+        }
+    </script>
+</head>
+<body>
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>Menu</h2>
+        <ul class="menu-list">
+            <li><a href="{{ url_for('home') }}"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="#" onclick="document.getElementById('comments-section').scrollIntoView()"><i class="fas fa-comments"></i> Comments</a></li>
+            <li><a href="{{ url_for('analysis') }}"><i class="fas fa-chart-bar"></i> View Analysis</a></li>
+            <li><a href="{{ url_for('download_report') }}"><i class="fas fa-download"></i> Download Report</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Panel -->
+    <div class="main-panel">
+        <h1>Dashboard</h1>
+        <p>Total Comments: {{ total }}, Bullying: {{ bullying }}, Safe: {{ safe }}, Toxicity: {{ toxicity }}%</p>
+
+        <!-- Filters -->
+        <div class="filter-bar">
+            <button id="filter-all" class="active" onclick="filterComments('all')">All Comments</button>
+            <button id="filter-bullying" onclick="filterComments('bullying')">Bullying</button>
+            <button id="filter-safe" onclick="filterComments('safe')">Safe</button>
+        </div>
+
+        <!-- Scrollable comments panel -->
+        <div id="comments-section" class="comments-panel">
+            {% if results %}
+                {% for r in results %}
+                    <div class="comment-box" data-status="{{ 'bullying' if r.result=='Cyberbullying Detected' else 'safe' }}">
+                        <p>{{ r.text }}</p>
+                        <span class="status {{ 'bullying' if r.result=='Cyberbullying Detected' else 'safe' }}">
+                            {{ r.result }}
+                        </span>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>No comments analyzed yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+</body>
+</html>

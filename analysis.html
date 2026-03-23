@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>Menu</h2>
+        <ul class="menu-list">
+            <li><a href="{{ url_for('home') }}"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="{{ url_for('dashboard') }}"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="{{ url_for('download_report') }}"><i class="fas fa-download"></i> Download Report</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Panel -->
+    <div class="main-panel">
+        <h1>Comment Analysis Bar Chart</h1>
+        <div class="analysis-panel">
+            {% if chart_path %}
+                <img src="{{ url_for('static', filename=chart_path) }}" alt="Bar Chart" style="width:100%; max-width:600px;">
+            {% else %}
+                <p>No analysis available. Please analyze some comments first.</p>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
+
